@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Button Appreciation Society</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #f8f4e8; color: #252a25; font: 18px/1.5 system-ui, sans-serif; }
+    main { width: min(90vw, 500px); padding: 3rem 2rem; text-align: center; background: #fff; border: 3px solid #252a25; border-radius: 24px; box-shadow: 10px 10px 0 #e1bd6d; }
+    .eyebrow { font-size: .75rem; font-weight: 800; letter-spacing: .15em; text-transform: uppercase; }
+    h1 { font-size: clamp(2.2rem, 8vw, 3.5rem); line-height: 1; letter-spacing: -.05em; }
+    button { border: 0; border-radius: 999px; background: #e46d48; color: white; padding: 1rem 2rem; font: inherit; font-weight: 700; cursor: pointer; }
+    button:hover { background: #c95230; }
+    button:focus-visible { outline: 3px solid #252a25; outline-offset: 4px; }
+    #message { min-height: 3em; margin-bottom: 0; }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="eyebrow">A very serious organization</p>
+    <h1>Button Appreciation Society</h1>
+    <p>We made a button. You know what to do.</p>
+    <button type="button" id="button">Press the button</button>
+    <p id="message" aria-live="polite">The button awaits.</p>
+  </main>
+  <script>
+    const messages = ["Excellent button work.", "That was a classic press.", "The button feels seen.", "Still a great button.", "You're a natural."];
+    let count = 0;
+    document.getElementById("button").addEventListener("click", () => {
+      document.getElementById("message").textContent = messages[count % messages.length] + " Presses: " + ++count;
+    });
+  </script>
+</body>
+</html>
